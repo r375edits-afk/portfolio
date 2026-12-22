@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Naol Adinew, web developer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Kalam:wght@400;700&family=Karla:wght@400;700&display=swap">
+<style>
+/* a developer's sketchbook: grid paper, pen ink, tape, marker */
+:root{--card:#1d2540;--paper:#121829;--line:#1e2740;--ink:#eef1fb;--pen:#8fb0ff;--mark:#8a6a00;--tape:rgba(255,216,77,.45)}
+:root[data-theme="green"]{--card:#1f4a3d;--paper:#14362d;--line:#1c4438;--ink:#f3f7ee;--pen:#ffd84d;--mark:#b4532a;--tape:rgba(230,220,180,.45)}
+:root[data-theme="paper"]{--card:#fff;--paper:#f4f6f3;--line:#d5dee0;--ink:#1d2433;--pen:#2347b5;--mark:#ffd84d;--tape:rgba(214,190,130,.6)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:400 18px/1.65 'Karla',system-ui,sans-serif;background-color:var(--paper);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:980px;margin:0 auto;padding-left:22px;padding-right:22px}
+h1,h2,h3{font-family:'Caveat Brush',cursive;font-weight:400;line-height:1;margin:0}
+.note{font-family:'Kalam',cursive;color:var(--pen)}
+a{color:var(--pen)}
+a:focus-visible{outline:3px dashed var(--pen);outline-offset:4px}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-block:22px;font:700 20px 'Kalam',cursive}
+nav div{display:flex;flex-wrap:wrap;gap:22px}
+#theme,#login{font:inherit;color:var(--pen);background:none;border:2px dashed var(--pen);border-radius:20px;padding:0 14px;cursor:pointer}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{text-decoration:underline wavy var(--pen)}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding-block:48px 80px}
+.hero>div{flex:1 1 380px;min-width:0}
+h1{font-size:clamp(68px,13vw,128px)}
+.mark{background:linear-gradient(transparent 62%,var(--mark) 62% 90%,transparent 90%);padding:0 6px}
+.lead{max-width:32ch;font-size:21px}
+.btn{display:inline-block;font:700 21px 'Kalam',cursive;color:var(--ink);background:var(--card);text-decoration:none;padding:8px 26px;border:2.5px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;box-shadow:4px 5px 0 var(--ink)}
+.btn:hover{box-shadow:2px 2px 0 var(--ink);translate:2px 3px}
+.sheet{position:relative;background:var(--card);box-shadow:0 2px 3px rgba(29,36,51,.2),0 14px 24px rgba(29,36,51,.14)}
+.sheet::before{content:"";position:absolute;top:-13px;left:50%;width:110px;height:28px;margin-left:-55px;background:var(--tape);rotate:-3deg}
+.hero .sketch{flex:0 1 330px;padding:26px;rotate:2.5deg}
+svg{display:block;width:100%;height:auto;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.blue{stroke:var(--pen)}
+section{padding-block:56px}
+h2{font-size:54px;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px 30px}
+.project{padding:18px 18px 22px;rotate:-1.2deg}
+.project:nth-child(2){rotate:1.4deg;translate:0 14px}
+.project:nth-child(3){rotate:-.5deg}
+.shot{border:2px dashed #9aa6b8;padding:12px;margin-bottom:14px}
+h3{font-size:32px}
+.project p{margin:8px 0 10px}
+ul{display:flex;flex-wrap:wrap;gap:18px;list-style:none;margin:0;padding:0}
+li button{font:700 24px 'Kalam',cursive;color:var(--ink);background:none;cursor:pointer;padding:4px 24px;border:2.5px solid var(--pen);border-radius:48% 52% 50% 50%/58% 46% 54% 42%}
+li button[aria-pressed="true"]{background:var(--pen);color:var(--paper)}
+#roles{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-top:18px;font-size:22px}
+#roles button{font:700 18px 'Kalam',cursive;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:30px;padding:2px 18px;cursor:pointer}
+#roles button[aria-pressed="true"]{background:var(--pen);border-color:var(--pen);color:var(--paper)}
+#rename,#skip{font:700 16px 'Kalam',cursive;color:var(--pen);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+#name{overflow-wrap:anywhere}
+#lab{margin-top:36px;padding:28px 20px 20px}
+#code{font:16px/1.5 ui-monospace,Consolas,monospace;margin-bottom:16px}
+#out{display:block;width:100%;height:150px;border:2px dashed var(--pen);background:#fff}
+.card{max-width:520px;padding:34px 30px;rotate:-1deg}
+.card p{margin:0}
+footer{padding-block:20px 60px}
+[hidden]{display:none!important}
+button.btn{cursor:pointer}
+#form{margin:26px 0;rotate:0deg}
+label{display:block;margin-bottom:14px;font-weight:700}
+input,textarea{display:block;width:100%;font:inherit;padding:8px;border:2px solid var(--ink);background:var(--card);color:var(--ink)}
+.shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.project h3,.project p{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <span>Naol A.</span>
+    <div><a href="#about">about</a><a href="#work">work</a><a href="#skills">skills</a><a href="#contact">say hi</a><button type="button" id="theme">change theme</button><button type="button" id="login">sign in with Google</button></div>
+  </nav>
+
+  <div id="roles" role="group" aria-label="What I do">
+    <span class="note">what I do:</span>
+  </div>
+
+  <form id="ask" class="sheet card" hidden style="margin-top:36px">
+    <label for="who">What is your name?</label>
+    <input id="who" maxlength="30" autocomplete="name" required>
+    <p style="margin-top:14px"><button class="btn">ok</button> &nbsp; <button type="button" id="skip">skip</button></p>
+  </form>
+
+  <header class="hero">
+    <div>
+      <p class="note" style="font-size:24px;margin:0">hi, my name is</p>
+      <h1 id="name">Naol<br><span class="mark">Adinew</span></h1>
+      <p style="margin:8px 0 0"><button type="button" id="rename">change name</button></p>
+      <p class="lead">I'm a web developer. I build websites that work well on phones and computers.</p>
+      <a class="btn" href="#work">see my work</a>
+    </div>
+    <div class="sheet sketch">
+      <svg viewBox="0 0 260 220" role="img" aria-label="Pen drawing of a laptop with code">
+        <path d="M42 30q88-6 178-2q6 60 2 126q-92 4-182 1q-4-62 2-125z"></path>
+        <path d="M16 175q116 5 232-2q-8 18-26 19q-92 4-186 0q-16-2-20-17z"></path>
+        <path class="blue" d="M92 68l-27 24l26 23M170 66l28 25l-26 25M142 58l-22 70"></path>
+      </svg>
+      <p class="note" style="margin:10px 0 0;text-align:center">where the work happens</p>
+    </div>
+  </header>
+</div>
+
+<main>
+  <section id="about" class="wrap">
+    <h2>About me</h2>
+    <div class="sheet card" style="max-width:640px">
+      <p>I'm Naol Adinew, a web developer. I build websites that work well on phones and computers.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <p id="more" style="white-space:pre-line;max-width:640px"></p>
+    <form id="info" class="sheet card" hidden style="max-width:640px">
+      <label>More about me <textarea name="more" rows="4" maxlength="1000"></textarea></label>
+      <label>Contact details <textarea name="contact" rows="4" maxlength="500"></textarea></label>
+      <button class="btn">save my details</button>
+      <p class="note" role="status" id="infostatus"></p>
+    </form>
+  </div>
+
+  <section id="work" class="wrap">
+    <h2>Things I've built</h2>
+    <p id="empty" class="note" style="font-size:26px">Nothing here yet. New work is coming soon.</p>
+    <div class="grid" id="grid"></div>
+    <div id="editor" hidden>
+      <p><button type="button" class="btn" id="add">+ add work</button> &nbsp; <button type="button" class="btn" id="remove">- remove work</button></p>
+      <form id="form" class="sheet card" hidden>
+        <label>Work name <input name="title" required maxlength="60"></label>
+        <label>What is it? <textarea name="text" rows="3" maxlength="200"></textarea></label>
+        <label>Link (https://...) <input name="link" type="url"></label>
+        <label>Picture <input name="pic" type="file" accept="image/*"></label>
+        <button class="btn">save work</button>
+      </form>
+      <p class="note" id="status" role="status"></p>
+    </div>
+  </section>
+
+  <section id="skills" class="wrap">
+    <h2>What I use</h2>
+    <!-- Keep only the skills he really has -->
+    <p class="note">Click one and watch it work.</p>
+    <ul><li><button type="button" data-skill="html">HTML</button></li><li><button type="button" data-skill="css">CSS</button></li><li><button type="button" data-skill="js">JavaScript</button></li></ul>
+    <div id="lab" class="sheet" hidden>
+      <label for="code">Code (you can change it)</label>
+      <textarea id="code" rows="6" spellcheck="false"></textarea>
+      <label for="out">Result</label>
+      <iframe id="out" title="Result of the code" sandbox="allow-scripts"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="wrap">
+  <h2>Say hi</h2>
+  <div class="sheet card">
+    <p id="contactText">Email: your-email@example.com<br>Phone: your phone number<br>GitHub: your GitHub link</p>
+  </div>
+</footer>
+
+<script type="module">
+import { getFirestore, collection, doc, addDoc, deleteDoc, getDoc, setDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyAuzy5z4-RLquXnYs_vX_rLOMbXjGGUoik",
+  authDomain: "index-e36cf.firebaseapp.com",
+  projectId: "index-e36cf",
+  appId: "1:119414874653:web:8c9c478c2de65b9cf49cf4"
+});
+const auth = getAuth(app);
+const button = document.getElementById('login');
+let wasSignedIn = false;
+const db = getFirestore(app);
+const el = id => document.getElementById(id);
+const say = (text, id = 'status') => { el(id).textContent = text; };
+const firstContact = el('contactText').textContent;
+
+async function save(job, id) {
+  say('Saving...', id);
+  try { await job(); say('Saved.', id); return true; }
+  catch (error) { say('Not saved: ' + error.code, id); return false; }
+}
+window.cloud = {
+  add: work => save(() => addDoc(collection(db, 'works'), { ...work, made: Date.now() })),
+  remove: id => save(() => deleteDoc(doc(db, 'works', id))),
+  theme: name => {
+    if (auth.currentUser) setDoc(doc(db, 'users', auth.currentUser.uid), { theme: name }).catch(() => {});
+  }
+};
+
+onSnapshot(query(collection(db, 'works'), orderBy('made')),
+  snap => showWorks(snap.docs.map(d => ({ ...d.data(), id: d.id }))),
+  error => console.warn('works', error.code));
+onSnapshot(doc(db, 'site', 'info'), snap => {
+  const info = snap.data() || {};
+  el('more').textContent = info.more || '';
+  el('contactText').textContent = info.contact || firstContact;
+  const f = el('info').elements;
+  f.more.value = info.more || '';
+  f.contact.value = info.contact || '';
+}, error => console.warn('info', error.code));
+
+el('info').onsubmit = e => {
+  e.preventDefault();
+  const f = e.target.elements;
+  save(() => setDoc(doc(db, 'site', 'info'), { more: f.more.value, contact: f.contact.value }), 'infostatus');
+};
+
+async function account(user) {
+  el('editor').hidden = el('info').hidden = true;
+  if (!user) return;
+  getDoc(doc(db, 'users', user.uid)).then(s => useTheme(s.data()?.theme)).catch(() => {});
+  try {
+    await getDoc(doc(db, 'admin', 'me'));   // the rules allow only the owner
+  } catch { return; }
+  if (auth.currentUser?.uid !== user.uid) return;
+  el('editor').hidden = el('info').hidden = false;
+  setName('Naol Adinew');
+}
+
+onAuthStateChanged(auth, user => {
+  button.textContent = user ? 'sign out' : 'sign in with Google';
+  if (user) {
+    setName(user.displayName || 'Friend');
+    document.getElementById('ask').hidden = true;
+  } else if (wasSignedIn) {
+    let saved = null;
+    try { saved = localStorage.getItem('visitor'); } catch {}
+    setName(saved || 'Naol Adinew');
+  }
+  wasSignedIn = !!user;
+  account(user);
+});
+
+button.onclick = async () => {
+  try {
+    if (auth.currentUser) await signOut(auth);
+    else await signInWithPopup(auth, new GoogleAuthProvider());
+  } catch (error) {
+    alert('Sign in did not work: ' + error.code);
+  }
+};
+</script>
+<script>
+const $ = id => document.getElementById(id);
+let works = [];
+let removing = false;
+function make(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+}
+window.showWorks = list => {
+  works = list;
+  if (!works.length) { removing = false; $('remove').textContent = '- remove work'; }
+  show();
+};
+function show() {
+  $('grid').replaceChildren(...works.map((w, i) => {
+    const card = make('article', 'sheet project');
+    if (w.pic) {
+      const box = make('div', 'shot'), img = make('img');
+      img.src = w.pic; img.alt = w.title;
+      box.append(img); card.append(box);
+    }
+    card.append(make('h3', '', w.title), make('p', '', w.text));
+    if (/^https?:/i.test(w.link)) {
+      const a = make('a', '', 'view project');
+      a.href = w.link; card.append(a);
+    }
+    if (removing) {
+      const x = make('button', 'btn', 'remove this');
+      x.onclick = () => window.cloud.remove(w.id);
+      card.append(make('br'), x);
+    }
+    return card;
+  }));
+  $('empty').hidden = works.length > 0;
+}
+function shrink(file) {
+  return new Promise((done, fail) => {
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 900 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = img.width * k; c.height = img.height * k;
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      done(c.toDataURL('image/jpeg', 0.8));
+    };
+    img.onerror = fail;
+    img.src = URL.createObjectURL(file);
+  });
+}
+$('remove').onclick = () => {
+  if (!works.length) { alert('There is no work to remove yet.'); return; }
+  removing = !removing;
+  $('remove').textContent = removing ? 'done removing' : '- remove work';
+  show();
+};
+const themes = ['night', 'green', 'paper'];
+let theme = 0;
+try { theme = Math.max(0, themes.indexOf(localStorage.getItem('theme'))); } catch {}
+window.useTheme = name => { if (themes.includes(name)) { theme = themes.indexOf(name); paint(); } };
+function paint() { document.documentElement.dataset.theme = themes[theme]; }
+$('theme').onclick = () => {
+  theme = (theme + 1) % themes.length; paint();
+  try { localStorage.setItem('theme', themes[theme]); } catch {}
+  window.cloud?.theme(themes[theme]);
+};
+paint();
+const samples = {
+  html: '<h1>Hello!</h1>\n<p>Nice to meet you.</p>\n<button>A button</button>',
+  css: '<style>\n  h1 { color: tomato; font-size: 48px; }\n  h1 { text-shadow: 3px 3px gold; }\n</style>\n<h1>Styled with CSS</h1>',
+  js: '<button id="b">Click me</button>\n<script>\n  let n = 0;\n  b.onclick = () => b.textContent = "Clicks: " + ++n;\n<\/script>'
+};
+let timer;
+const run = () => { $('out').srcdoc = '<body style="font-family:sans-serif">' + $('code').value; };
+$('code').oninput = () => { clearInterval(timer); run(); };
+document.querySelectorAll('[data-skill]').forEach(btn => {
+  btn.setAttribute('aria-pressed', 'false');
+  btn.onclick = () => {
+    clearInterval(timer);
+    document.querySelectorAll('[data-skill]').forEach(o => o.setAttribute('aria-pressed', o === btn));
+    const text = samples[btn.dataset.skill];
+    $('lab').hidden = false;
+    $('code').value = ''; $('out').srcdoc = '';
+    let i = matchMedia('(prefers-reduced-motion: reduce)').matches ? text.length : 0;
+    timer = setInterval(() => {
+      $('code').value = text.slice(0, ++i);
+      if (i >= text.length) { clearInterval(timer); run(); }
+    }, 25);
+  };
+});
+const roles = {
+  web: ['web developer', "I'm a web developer. I build websites that work well on phones and computers.", 'where the work happens', null],
+  editing: ['editing', 'I do editing. I cut clips, fix colors and put videos together.', 'cut, trim, export',
+    '<path d="M20 40h220v140H20zM20 72h220M45 40l20 32M95 40l20 32M145 40l20 32M195 40l20 32"/><path class="blue" d="M105 100l55 28l-55 28z"/>'],
+  business: ['business', "I'm a businessman. I turn ideas into work that serves people.", 'ideas and plans',
+    '<path d="M35 75h190v110H35zM95 75V48h70v27M35 118q95 30 190 0"/><path class="blue" d="M118 122h24v20h-24z"/>'],
+  gaming: ['gaming', "I love gaming. It's where I play, compete and have fun.", 'ready, player one',
+    '<path d="M70 65h120q55 5 58 80q0 45-30 35l-38-38H80l-38 38q-30 10-30-35q3-75 58-80z"/><path class="blue" d="M75 92v34M58 109h34M180 98h1M202 118h1"/>'],
+  drawing: ['drawing', 'I draw. I put ideas on paper, line by line.', 'from my pencil',
+    '<path d="M55 165l20-55L180 15l38 40l-105 96zM75 110l38 41M160 33l38 40"/><path class="blue" d="M30 200q35-30 70-5t70-5t60-8"/>'],
+  sales: ['sales', 'I sell. I help people find what they need.', 'open for orders',
+    '<path d="M25 110L110 25h100v100l-85 85zM175 60h1"/><path class="blue" d="M90 130l35-35M95 100h1M125 130h1"/>']
+};
+const lead = document.querySelector('.lead');
+const aboutText = document.querySelector('#about p');
+const art = document.querySelector('.sketch svg');
+const caption = document.querySelector('.sketch .note');
+const webArt = art.innerHTML;
+function pick(key) {
+  const [label, text, note, drawing] = roles[key];
+  lead.textContent = text;
+  aboutText.textContent = 'My name is ' + person + '. ' + text;
+  caption.textContent = note;
+  art.innerHTML = drawing || webArt;
+  art.setAttribute('aria-label', 'Pen drawing for ' + label);
+  $('skills').hidden = key !== 'web';
+  document.querySelector('a[href="#skills"]').hidden = key !== 'web';
+  document.querySelectorAll('#roles button').forEach(b => b.setAttribute('aria-pressed', b.dataset.role === key));
+}
+Object.keys(roles).forEach(key => {
+  const b = make('button', '', key === 'web' ? 'web' : key);
+  b.type = 'button'; b.dataset.role = key; b.onclick = () => pick(key);
+  $('roles').append(b);
+});
+let person = 'Naol Adinew';
+function setName(name) {
+  person = name;
+  const words = name.split(/\s+/), last = words.length > 1 ? words.pop() : '';
+  $('name').replaceChildren(words.join(' '));
+  if (last) $('name').append(make('br'), make('span', 'mark', last));
+  const current = document.querySelector('#roles [aria-pressed="true"]');
+  pick(current ? current.dataset.role : 'web');
+}
+pick('web');
+let saved = null;
+try { saved = localStorage.getItem('visitor'); } catch {}
+if (saved) setName(saved); else if (saved === null) $('ask').hidden = false;
+function remember(value) { try { localStorage.setItem('visitor', value); } catch {} }
+$('ask').onsubmit = e => {
+  e.preventDefault();
+  const name = $('who').value.trim();
+  if (!name) return;
+  setName(name); remember(name); $('ask').hidden = true;
+};
+$('skip').onclick = () => { remember(''); $('ask').hidden = true; };
+$('rename').onclick = () => { $('ask').hidden = false; $('who').focus(); };
+$('add').onclick = () => { $('form').hidden = !$('form').hidden; };
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target.elements, file = f.pic.files[0];
+  let pic = '';
+  try { if (file) pic = await shrink(file); }
+  catch { alert('That picture could not be read. Try a JPG or PNG.'); return; }
+  const form = e.target;
+  if (await window.cloud.add({ title: f.title.value, text: f.text.value, link: f.link.value, pic })) {
+    form.reset(); form.hidden = true;
+  }
+};
+show();
+</script>
+</body>
+</html>
